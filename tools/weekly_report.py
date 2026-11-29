@@ -10,7 +10,7 @@ usage: python3 -I tools/weekly_report.py [--days 7]
 - Downloads aren't here: they need an App Store Connect key with the Sales and Reports role (README, Releasing).
 Prints Markdown.
 """
-import datetime, json, os, sys, urllib.parse, urllib.request
+import datetime, json, os, sys, time, urllib.parse, urllib.request
 
 APP_ID = '713690248'
 GOATCOUNTER = 'https://weatherpenguin.goatcounter.com/api/v0'
@@ -19,10 +19,16 @@ STOREFRONTS = ['us', 'gb', 'ca', 'au', 'de', 'fr', 'es', 'mx', 'it', 'br', 'pt',
                'ru', 'jp', 'kr', 'cn', 'tw', 'hk', 'ch', 'at', 'be', 'ie', 'nz']
 
 
-def fetch(url, headers=None):
+def fetch(url, headers=None, tries=3):
+    """The JSON at url, trying again a few times: GoatCounter and Apple's feeds fail now and then for a moment."""
     req = urllib.request.Request(url, headers={'Accept': 'application/json', 'User-Agent': 'weatherpenguin-report', **(headers or {})})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        return json.load(r)
+    for attempt in range(tries):
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                return json.load(r)
+        except Exception:
+            if attempt + 1 == tries: raise
+            time.sleep(5 * (attempt + 1))
 
 
 def goatcounter(path, **params):
@@ -96,16 +102,20 @@ def ratings(days):
             c, avg = r[0]['userRatingCount'], r[0].get('averageUserRating') or 0
             total += c; weighted += c * avg
             per_store.append((cc.upper(), c, avg))
-        try:
-            feed = fetch(f'https://itunes.apple.com/{cc}/rss/customerreviews/page=1/id={APP_ID}/sortby=mostrecent/json').get('feed', {})
-        except Exception:
-            continue
-        entries = feed.get('entry', [])
-        for e in entries if isinstance(entries, list) else [entries]:
-            when = datetime.datetime.fromisoformat(e.get('updated', {}).get('label', '1970-01-01T00:00:00+00:00'))
-            if when < since or 'im:rating' not in e: continue
-            reviews.append((when, cc.upper(), int(e['im:rating']['label']), e.get('im:version', {}).get('label', ''),
-                            e.get('title', {}).get('label', ''), e.get('content', {}).get('label', '')))
+        for page in range(1, 11):   # newest first, 50 a page; stop at the first page that reaches back past `since`
+            try:
+                feed = fetch(f'https://itunes.apple.com/{cc}/rss/customerreviews/page={page}/id={APP_ID}/sortby=mostrecent/json').get('feed', {})
+            except Exception:
+                break
+            entries = feed.get('entry', [])
+            entries = [e for e in (entries if isinstance(entries, list) else [entries]) if 'im:rating' in e]
+            older = False
+            for e in entries:
+                when = datetime.datetime.fromisoformat(e.get('updated', {}).get('label', '1970-01-01T00:00:00+00:00'))
+                if when < since: older = True; continue
+                reviews.append((when, cc.upper(), int(e['im:rating']['label']), e.get('im:version', {}).get('label', ''),
+                                e.get('title', {}).get('label', ''), e.get('content', {}).get('label', '')))
+            if older or not entries: break
     lines += ['## Ratings', '']
     if total:
         lines.append(f'- All storefronts checked: **{weighted / total:.2f}** from {total} ratings')
