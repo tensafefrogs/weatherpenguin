@@ -197,8 +197,11 @@ shows them (`docs/widgets-*.png`).
 
 ## Siri and Shortcuts
 
-`app/ios/WeatherPenguin/WhatToWear.swift`: "What should I wear in Weather Penguin" (or "Ask Weather Penguin what to
-wear") answers with today's advice and shows the penguin, without opening the app. It's also in the Shortcuts app,
+`app/ios/WeatherPenguin/WhatToWear.swift`: "What should I wear in Weather Penguin" (also "Ask Weather Penguin what to
+wear", "Weather Penguin, what should I wear", "What is Weather Penguin wearing today", and the same with just
+"Penguin") answers with today's advice and shows the penguin, without opening the app. Siri only hands a request to
+an app that it names: a bare "What should I wear?" goes to Siri itself (Apple's routing without the app name, Siri AI
+intent schemas, is in the iOS 27.3 betas; App Store apps from spring 2027). It's also in the Shortcuts app,
 Spotlight and the Action button's list. Phrases and titles are translated in each `WeatherPenguin/<lproj>/`
 (`AppShortcuts.strings`, `Intents.strings`); the advice and weather words come from `Shared/`.
 

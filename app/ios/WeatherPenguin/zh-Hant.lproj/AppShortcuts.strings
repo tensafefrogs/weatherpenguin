@@ -1,3 +1,6 @@
 /* Siri and Shortcuts (WhatToWear.swift). Machine-translated; a native speaker's read-through is welcome. */
 "What should I wear in ${applicationName}" = "在${applicationName}裡我該穿什麼";
 "Ask ${applicationName} what to wear" = "問${applicationName}穿什麼";
+"${applicationName}, what should I wear" = "${applicationName}，我該穿什麼";
+"What should I wear today in ${applicationName}" = "在${applicationName}裡我今天該穿什麼";
+"What is ${applicationName} wearing today" = "${applicationName}今天穿什麼";

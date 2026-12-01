@@ -45,6 +45,9 @@ targets:
       path: WeatherPenguin/Info.plist
       properties:
         CFBundleDisplayName: Weather Penguin
+        # Siri also answers to "Penguin": "What should I wear, Penguin?" (WhatToWear.swift)
+        INAlternativeAppNames:
+          - INAlternativeAppName: Penguin
         CFBundleShortVersionString: $(MARKETING_VERSION)
         WPGoatCounter: $(WP_GOATCOUNTER)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)

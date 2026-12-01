@@ -35,7 +35,15 @@ struct PenguinShortcuts: AppShortcutsProvider {
   static var appShortcuts: [AppShortcut] {
     AppShortcut(
       intent: WhatToWearIntent(),
-      phrases: ["What should I wear in \(.applicationName)", "Ask \(.applicationName) what to wear"],
+      // Siri only sends a request to an app when it names the app (or one of INAlternativeAppNames in project.yml:
+      // "Penguin"), so every phrase has it. Translations: WeatherPenguin/<lproj>/AppShortcuts.strings.
+      phrases: [
+        "What should I wear in \(.applicationName)",
+        "Ask \(.applicationName) what to wear",
+        "\(.applicationName), what should I wear",
+        "What should I wear today in \(.applicationName)",
+        "What is \(.applicationName) wearing today",
+      ],
       shortTitle: LocalizedStringResource("What to wear", table: "Intents"),
       systemImageName: "tshirt"
     )
