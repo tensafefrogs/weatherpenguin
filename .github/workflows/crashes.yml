@@ -1,0 +1,31 @@
+# Read-only: the crash, hang and disk-write signatures Apple has grouped for the latest builds, with their stack
+# traces (app/ios/store/crashes.py). Changes nothing. The log is public (the repo is), so the script prints stack
+# frames, iOS versions and device models only. Run by hand from the Actions tab.
+name: App Store crashes
+on:
+  workflow_dispatch:
+    inputs:
+      builds:
+        description: How many of the latest builds to look at
+        default: "3"
+permissions:
+  contents: read
+jobs:
+  crashes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - run: pip install -q pyjwt==2.10.1 cryptography==44.0.0
+      - name: Crashes
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID || vars.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID || vars.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          BUNDLE_ID: ${{ vars.BUNDLE_ID }}
+          BUILDS: ${{ inputs.builds }}
+        run: |
+          case "$BUILDS" in ''|*[!0-9]*) echo "builds must be a number"; exit 1;; esac
+          cd app/ios/store && python3 crashes.py "$BUILDS"
