@@ -29,6 +29,7 @@ From the native code (2.0.1 on; `Shared/Stats.swift`, the same kind of event, a 
 | `watch/open` | the Apple Watch app opening (once per launch) | watch users |
 | `siri/what-to-wear` | each time Siri, Shortcuts or Spotlight asks "What should I wear?" | voice and Shortcuts use |
 | `morning/opened` | each tap on a morning notification (delivered but untapped ones aren't counted) | whether the notification gets used |
+| `rating/asked` | the app asking iOS to show the rating prompt (once per app version; `web/app/rating.js`) | how often we ask; iOS never says whether the prompt appeared or anyone rated |
 
 Not counted: the watch face complications and the iMessage stickers (iOS gives neither a way to report).
 

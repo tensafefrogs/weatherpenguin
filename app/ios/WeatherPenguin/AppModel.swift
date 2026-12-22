@@ -34,6 +34,7 @@ final class AppModel: NSObject, WKScriptMessageHandler, WKNavigationDelegate {
 
   func refreshIfStale() {
     guard pageReady else { return }
+    sendRating()
     if let lastLoaded, Date().timeIntervalSince(lastLoaded) < staleAfter { return }
     refresh()
   }
@@ -107,6 +108,7 @@ final class AppModel: NSObject, WKScriptMessageHandler, WKNavigationDelegate {
       pageReady = true
       sendFold(force: true)
       send("onSettings", Settings.load())
+      sendRating()
       refresh()
       countWidgets()
     case "refresh":
@@ -120,6 +122,8 @@ final class AppModel: NSObject, WKScriptMessageHandler, WKNavigationDelegate {
       Reminders.schedule(time: body["time"] as? String, items: body["items"] as? [[String: Any]] ?? []) { [weak self] allowed in
         self?.send("onReminders", allowed)
       }
+    case "askForRating":
+      Rating.ask(in: webView?.window?.windowScene)
     case "openAppSettings":
       if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) }
     case "openURL":
@@ -140,6 +144,16 @@ final class AppModel: NSObject, WKScriptMessageHandler, WKNavigationDelegate {
       await UIApplication.shared.open(url)
     }
     return .cancel
+  }
+
+  // MARK: Rating
+
+  /// Counts today as a day of use and tells the page, which decides when to ask (web/app/rating.js).
+  private func sendRating() {
+    #if DEBUG
+    if UserDefaults.standard.string(forKey: "sample") != nil { return }   // never over a screenshot or recording
+    #endif
+    send("onRating", Rating.countToday())
   }
 
   // MARK: Counts

@@ -4,6 +4,7 @@ import { morningItems } from './morning.js';
 import { DEFAULT_SETTINGS, OUTFITS, clampEdge, formatTemp, pages } from './rules.js';
 import { RangeSlider } from './range-slider.js';
 import { watchLayout } from './layout.js';
+import { SwipeBack, shouldAsk } from './rating.js';
 import { startStats, track } from './stats.js';
 import { sampleWeather } from './samples.js';
 
@@ -45,6 +46,7 @@ window.WP = {
     scheduleMorning();
   },
   onError(e) {
+    rating.failed = true;
     // known codes only: in a browser the code comes from the URL, and stats never carry free text
     track(`error/${e.code in MESSAGES ? e.code : 'other'}`, { once: true });
     // show "Loading..." for a moment even when it fails at once, so Try Again visibly does something
@@ -53,6 +55,10 @@ window.WP = {
       Object.assign(state, { error: e, loading: false });
       render();
     }, Math.max(0, loadingSince + MIN_LOADING_MS - Date.now()));
+  },
+  /** The app's days of use and whether it has asked for a rating in this version (rating.js). */
+  onRating(known) {
+    rating.known = known;
   },
   /** Whether iOS lets the app send notifications, after the morning reminder was turned on. */
   onReminders(allowed) {
@@ -181,6 +187,23 @@ function renderAttribution(a) {
     el('img', { src: a.markLight, alt: 'Apple Weather' }),
     el('a', { href: a.legal, 'data-external': '' }, T('Other data sources')),
   );
+}
+
+// ---- App Store rating (rating.js) -----------------------------------------------
+
+const rating = { known: null, failed: false };
+
+const swipeBack = new SwipeBack(() => {
+  if ($('settings').open || document.hidden) return;
+  if (!shouldAsk(rating.known, { back: true, loaded: Boolean(state.weather), failed: rating.failed })) return;
+  rating.known.asked = true;
+  post({ type: 'askForRating' });
+});
+
+function pagesScrolled() {
+  requestAnimationFrame(renderDots);
+  const main = $('pages');
+  swipeBack.moved(main.scrollLeft / Math.max(main.clientWidth, 1));
 }
 
 // ---- Morning notification (morning.js) ------------------------------------------
@@ -381,7 +404,7 @@ async function start() {
   wireSettings();
   // iOS shows :active (the button's pressed look) only when the page listens for touches
   document.addEventListener('touchstart', () => {}, { passive: true });
-  $('pages').addEventListener('scroll', () => requestAnimationFrame(renderDots), { passive: true });
+  $('pages').addEventListener('scroll', pagesScrolled, { passive: true });
   document.addEventListener('click', (e) => {
     const a = e.target.closest('a[data-external]');
     if (a && isNative) {

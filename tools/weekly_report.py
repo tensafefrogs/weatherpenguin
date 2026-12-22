@@ -72,6 +72,7 @@ def usage(days):
     row('Morning notification tapped', app + 'morning/opened')
     row('Apple Watch app opened', app + 'watch/open')
     row('Siri or Shortcuts asked', app + 'siri/what-to-wear')
+    row('Asked for a rating', app + 'rating/asked')
 
     def group(title, prefix):
         items = sorted(((p[len(prefix):], c) for p, c in this.items() if p.startswith(prefix)), key=lambda x: -x[1])
