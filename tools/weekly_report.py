@@ -38,10 +38,11 @@ def goatcounter(path, **params):
 
 
 def counts(start, end):
-    """{path: visitors} for every page and event in [start, end)."""
+    """{path: visitors} for every page and event from start up to, not including, end (GoatCounter's own `end` is
+    midnight at the start of that day)."""
     out, after = {}, None
     while True:
-        params = {'start': start.isoformat(), 'end': (end - datetime.timedelta(days=1)).isoformat(), 'limit': 100}
+        params = {'start': start.isoformat(), 'end': end.isoformat(), 'limit': 100}
         if after: params['exclude_paths'] = after
         page = goatcounter('/stats/hits', **params)
         for h in page.get('hits', []):
@@ -52,7 +53,7 @@ def counts(start, end):
 
 def usage(days):
     today = datetime.date.today()
-    this = counts(today - datetime.timedelta(days=days), today + datetime.timedelta(days=1))
+    this = counts(today - datetime.timedelta(days=days), today)   # whole days: today isn't over
     last = counts(today - datetime.timedelta(days=2 * days), today - datetime.timedelta(days=days))
     lines = [f'## Usage, last {days} days (the {days} before in brackets)', '']
 
