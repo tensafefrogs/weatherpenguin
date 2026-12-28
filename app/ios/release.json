@@ -1,38 +1,38 @@
 {
-  "version": "2.0.2",
+  "version": "2.0.3",
   "xcode27": true,
   "build": true,
   "testflight": {
     "groups": [
       "Internal"
     ],
-    "whats_new": "Check Today and Tomorrow fit the screen on an iPad, in portrait and landscape, after force-quitting and reopening the app."
+    "whats_new": "Ask Siri \"Weather Penguin, what should I wear?\" and \"Penguin, what should I wear?\". The rating prompt never appears in TestFlight. Swipe to Tomorrow and back, and check nothing else changed."
   },
   "app_store": {
     "submit": true,
     "release": "after_approval",
     "whats_new": {
-      "en-US": "Fixes a problem on some iPads where the penguins were too big for the screen, cutting off the temperatures and Tomorrow's penguin.",
-      "de-DE": "Behebt ein Problem auf manchen iPads, bei dem die Pinguine zu groß für den Bildschirm waren und die Temperaturen und der Pinguin für morgen abgeschnitten wurden.",
-      "fr-FR": "Corrige un problème sur certains iPad où les pingouins étaient trop grands pour l'écran, ce qui coupait les températures et le pingouin de demain.",
-      "es-ES": "Corrige un problema en algunos iPad en el que los pingüinos eran demasiado grandes para la pantalla y cortaban las temperaturas y el pingüino de mañana.",
-      "es-MX": "Corrige un problema en algunos iPad en el que los pingüinos eran demasiado grandes para la pantalla y cortaban las temperaturas y el pingüino de mañana.",
-      "it": "Risolve un problema su alcuni iPad in cui i pinguini erano troppo grandi per lo schermo e tagliavano le temperature e il pinguino di domani.",
-      "pt-BR": "Corrige um problema em alguns iPads em que os pinguins ficavam grandes demais para a tela, cortando as temperaturas e o pinguim de amanhã.",
-      "pt-PT": "Corrige um problema em alguns iPads em que os pinguins ficavam grandes demais para o ecrã, cortando as temperaturas e o pinguim de amanhã.",
-      "nl-NL": "Lost een probleem op sommige iPads op waarbij de pinguïns te groot waren voor het scherm, waardoor de temperaturen en de pinguïn van morgen werden afgesneden.",
-      "sv": "Åtgärdar ett problem på vissa iPad där pingvinerna var för stora för skärmen, så att temperaturerna och morgondagens pingvin klipptes av.",
-      "da": "Retter et problem på nogle iPads, hvor pingvinerne var for store til skærmen, så temperaturerne og morgendagens pingvin blev skåret af.",
-      "no": "Retter et problem på noen iPader der pingvinene var for store for skjermen, slik at temperaturene og morgendagens pingvin ble kuttet av.",
-      "fi": "Korjaa joidenkin iPadien ongelman, jossa pingviinit olivat liian suuria näytölle ja lämpötilat sekä huomisen pingviini leikkautuivat pois.",
-      "pl": "Naprawia problem na niektórych iPadach, w którym pingwiny były za duże na ekran i ucinały temperatury oraz jutrzejszego pingwina.",
-      "ru": "Исправлена ошибка на некоторых iPad: пингвины не помещались на экране, и температура и пингвин на завтра обрезались.",
-      "ja": "一部のiPadでペンギンが画面に収まらず、気温や明日のペンギンが切れて表示される問題を修正しました。",
-      "ko": "일부 iPad에서 펭귄이 화면보다 커서 기온과 내일 펭귄이 잘려 보이던 문제를 수정했습니다.",
-      "zh-Hans": "修复了在部分 iPad 上企鹅超出屏幕、温度和明天的企鹅被截断的问题。",
-      "zh-Hant": "修正了在部分 iPad 上企鵝超出螢幕、溫度和明天的企鵝被截斷的問題。"
+      "en-US": "More ways to ask Siri. Try \"Weather Penguin, what should I wear?\" or just call it \"Penguin\".",
+      "de-DE": "Siri versteht dich jetzt auf mehr Arten. Sag „Weather Penguin, was soll ich anziehen?“ oder nenn die App einfach „Penguin“.",
+      "fr-FR": "Siri vous comprend de plus de façons. Dites « Weather Penguin, qu’est-ce que je mets ? » ou appelez l'app simplement « Penguin ».",
+      "es-ES": "Ahora hay más formas de preguntarle a Siri. Di «Weather Penguin, qué me pongo» o llama a la app simplemente «Penguin».",
+      "es-MX": "Ahora hay más formas de preguntarle a Siri. Di “Weather Penguin, qué me pongo” o llama a la app simplemente “Penguin”.",
+      "it": "Ora puoi chiedere a Siri in più modi. Di' \"Weather Penguin, cosa mi metto?\" o chiama l'app semplicemente \"Penguin\".",
+      "pt-BR": "Agora há mais jeitos de perguntar à Siri. Diga \"Weather Penguin, o que devo vestir?\" ou chame o app só de \"Penguin\".",
+      "pt-PT": "Agora há mais formas de perguntar à Siri. Diga \"Weather Penguin, o que devo vestir?\" ou chame à app apenas \"Penguin\".",
+      "nl-NL": "Je kunt het Siri nu op meer manieren vragen. Zeg \"Weather Penguin, wat moet ik aan?\" of noem de app gewoon \"Penguin\".",
+      "sv": "Nu kan du fråga Siri på fler sätt. Säg ”Weather Penguin, vad ska jag ha på mig?” eller kalla appen bara ”Penguin”.",
+      "da": "Nu kan du spørge Siri på flere måder. Sig \"Weather Penguin, hvad skal jeg have på?\", eller kald bare appen \"Penguin\".",
+      "no": "Nå kan du spørre Siri på flere måter. Si «Weather Penguin, hva skal jeg ha på meg?», eller kall appen bare «Penguin».",
+      "fi": "Voit nyt kysyä Siriltä useammalla tavalla. Sano ”Weather Penguin, mitä laitan päälle?” tai kutsu appia vain nimellä ”Penguin”.",
+      "pl": "Teraz możesz pytać Siri na więcej sposobów. Powiedz „Weather Penguin, co mam założyć?” albo mów na aplikację po prostu „Penguin”.",
+      "ru": "Теперь Siri можно спросить по-разному. Скажите «Weather Penguin, что надеть?» или называйте приложение просто «Penguin».",
+      "ja": "Siriへの聞き方が増えました。「Weather Penguin、何を着ればいい?」と話しかけてください。アプリ名は「Penguin」だけでも大丈夫です。",
+      "ko": "이제 Siri에게 더 다양하게 물어볼 수 있어요. \"Weather Penguin, 뭘 입을까?\"라고 말하거나 앱을 \"Penguin\"이라고만 불러도 됩니다.",
+      "zh-Hans": "现在可以用更多说法问 Siri。说“Weather Penguin，我该穿什么？”，或者直接把 App 叫作“Penguin”。",
+      "zh-Hant": "現在可以用更多說法問 Siri。說「Weather Penguin，我該穿什麼？」，或直接把 App 叫作「Penguin」。"
     }
   },
   "release_now": false,
-  "note": "2.0.2: submitted with the owner's go-ahead (2026-11-21): penguins sized to fit on iPad (Theo's 2018 iPad Pro, iPadOS 26.7.3). Released automatically after approval."
+  "note": "2.0.3: submitted with the owner's go-ahead (2026-12-28): Siri phrases and the short name Penguin, the App Store rating prompt. Released automatically after approval."
 }
